@@ -2,5 +2,8 @@ package com.sky.takeout.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.sky.takeout.entity.Category;
+import org.apache.ibatis.annotations.Mapper;
 
-public interface CategoryMapper extends BaseMapper<Category> {}
+@Mapper
+public interface CategoryMapper extends BaseMapper<Category> {
+}

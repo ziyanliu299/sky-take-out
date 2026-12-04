@@ -1,6 +1,9 @@
 package com.sky.takeout.mapper;
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.sky.takeout.entity.OrderDetail;
+import com.sky.takeout.entity.Address;
 import org.apache.ibatis.annotations.Mapper;
+
 @Mapper
-public interface OrderDetailMapper extends BaseMapper<OrderDetail> {}
+public interface AddressMapper extends BaseMapper<Address> {
+}

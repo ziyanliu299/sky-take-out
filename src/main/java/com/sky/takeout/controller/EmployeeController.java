@@ -1,62 +1,132 @@
 package com.sky.takeout.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.sky.takeout.common.ApiException;
 import com.sky.takeout.common.ApiResponse;
+import com.sky.takeout.entity.Delivery;
 import com.sky.takeout.entity.Employee;
+import com.sky.takeout.mapper.DeliveryMapper;
 import com.sky.takeout.mapper.EmployeeMapper;
-import com.sky.takeout.security.JwtService;
-import com.sky.takeout.service.UserAccountService;
-import lombok.Data;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.*;
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Map;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
+/** CRUD over EMPLOYEE. Hashes never leave the server. */
 @RestController
 @RequestMapping("/api/admin/employee")
 public class EmployeeController {
-    private final EmployeeMapper mapper; private final PasswordEncoder encoder; private final JwtService jwtService;
-    public EmployeeController(EmployeeMapper mapper, PasswordEncoder encoder, JwtService jwtService) { this.mapper=mapper; this.encoder=encoder; this.jwtService=jwtService; }
-    @PostMapping("/login") public ApiResponse<?> login(@RequestBody LoginRequest request) {
-        Employee employee=mapper.selectOne(new LambdaQueryWrapper<Employee>().eq(Employee::getUsername, request.username));
-        if(employee==null || employee.getStatus()!=1 || !encoder.matches(request.password, employee.getPassword())) return ApiResponse.fail("Incorrect username or password");
-        return ApiResponse.ok(Map.of("id", employee.getId(), "userName", employee.getUsername(), "name", employee.getName(), "token", jwtService.create(employee.getId(), employee.getUsername())));
-    }
-    @Data public static class LoginRequest { private String username; private String password; }
-    public record CreateRequest(String username, String password, String name) {}
-    public record UpdateRequest(Long id, String name, String password) {}
 
-    @GetMapping("/page") public ApiResponse<List<Employee>> page() {
-        return ApiResponse.ok(mapper.selectList(new LambdaQueryWrapper<Employee>().orderByDesc(Employee::getCreateTime)));
+    private final EmployeeMapper employees;
+    private final DeliveryMapper deliveries;
+    private final PasswordEncoder encoder;
+
+    public EmployeeController(EmployeeMapper employees, DeliveryMapper deliveries, PasswordEncoder encoder) {
+        this.employees = employees;
+        this.deliveries = deliveries;
+        this.encoder = encoder;
     }
-    @PostMapping public ApiResponse<Long> add(@RequestBody CreateRequest r) {
-        if(r.username()==null || !r.username().trim().matches("[A-Za-z0-9_.-]{3,32}")) return ApiResponse.fail("Username must be 3-32 characters: letters, digits, '_', '.' or '-'");
-        String error=UserAccountService.checkPassword(r.password());
-        if(error==null) error=UserAccountService.checkName(r.name());
-        if(error!=null) return ApiResponse.fail(error);
-        if(mapper.selectCount(new LambdaQueryWrapper<Employee>().eq(Employee::getUsername, r.username().trim()))>0) return ApiResponse.fail("Username already taken");
-        Employee e=new Employee(); e.setUsername(r.username().trim()); e.setPassword(encoder.encode(r.password())); e.setName(r.name().trim()); e.setStatus(1);
-        e.setCreateTime(LocalDateTime.now()); e.setUpdateTime(LocalDateTime.now()); mapper.insert(e); return ApiResponse.ok(e.getId());
+
+    public record EmployeeForm(String username, String password, String name, Integer status) {}
+
+    public record EmployeeView(Integer employeeId, String username, String name, Integer status) {}
+
+    @GetMapping
+    public ApiResponse<List<EmployeeView>> list() {
+        return ApiResponse.ok(employees.selectList(
+                        new LambdaQueryWrapper<Employee>().orderByAsc(Employee::getEmployeeId))
+                .stream()
+                .map(e -> new EmployeeView(e.getEmployeeId(), e.getUsername(), e.getName(), e.getStatus()))
+                .toList());
     }
-    @PutMapping public ApiResponse<Void> update(@RequestBody UpdateRequest r) {
-        if(r.id()==null || mapper.selectById(r.id())==null) return ApiResponse.fail("Employee not found");
-        boolean newPassword=r.password()!=null && !r.password().isBlank();
-        String error=UserAccountService.checkName(r.name());
-        if(error==null && newPassword) error=UserAccountService.checkPassword(r.password());
-        if(error!=null) return ApiResponse.fail(error);
-        Employee e=new Employee(); e.setId(r.id()); e.setName(r.name().trim()); if(newPassword) e.setPassword(encoder.encode(r.password()));
-        e.setUpdateTime(LocalDateTime.now()); mapper.updateById(e); return ApiResponse.ok();
+
+    @PostMapping
+    public ApiResponse<EmployeeView> create(@RequestBody EmployeeForm form) {
+        if (form == null || form.username() == null || form.username().isBlank()) {
+            throw new ApiException("The username is required");
+        }
+        if (form.password() == null || form.password().length() < 6) {
+            throw new ApiException("The password must be at least 6 characters");
+        }
+        if (form.name() == null || form.name().isBlank()) {
+            throw new ApiException("The employee name is required");
+        }
+        if (employees.selectCount(new LambdaQueryWrapper<Employee>()
+                .eq(Employee::getUsername, form.username().trim())) > 0) {
+            throw new ApiException("That username is already taken");
+        }
+        Employee employee = new Employee();
+        employee.setUsername(form.username().trim());
+        employee.setPasswordHash(encoder.encode(form.password()));
+        employee.setName(form.name().trim());
+        employee.setStatus(form.status() == null ? 1 : form.status());
+        employees.insert(employee);
+        return ApiResponse.ok(new EmployeeView(employee.getEmployeeId(), employee.getUsername(),
+                employee.getName(), employee.getStatus()));
     }
-    @PutMapping("/{id}/status/{status}") public ApiResponse<Void> status(@RequestAttribute("employeeId") Long me, @PathVariable("id") Long id, @PathVariable("status") Integer status) {
-        if(status!=0 && status!=1) return ApiResponse.fail("Status must be 0 or 1");
-        if(mapper.selectById(id)==null) return ApiResponse.fail("Employee not found");
-        if(status==0 && id.equals(me)) return ApiResponse.fail("You cannot disable your own account");
-        Employee e=new Employee(); e.setId(id); e.setStatus(status); e.setUpdateTime(LocalDateTime.now()); mapper.updateById(e); return ApiResponse.ok();
+
+    /** The password is only rewritten when the form carries a new one. */
+    @PutMapping("/{id}")
+    public ApiResponse<Void> update(@PathVariable Integer id, @RequestBody EmployeeForm form) {
+        Employee employee = employees.selectById(id);
+        if (employee == null) {
+            throw new ApiException("That employee no longer exists");
+        }
+        if (form.name() != null && !form.name().isBlank()) {
+            employee.setName(form.name().trim());
+        }
+        if (form.password() != null && !form.password().isBlank()) {
+            if (form.password().length() < 6) {
+                throw new ApiException("The password must be at least 6 characters");
+            }
+            employee.setPasswordHash(encoder.encode(form.password()));
+        }
+        employees.updateById(employee);
+        return ApiResponse.ok();
     }
-    @DeleteMapping("/{id}") public ApiResponse<Void> delete(@RequestAttribute("employeeId") Long me, @PathVariable("id") Long id) {
-        if(mapper.selectById(id)==null) return ApiResponse.fail("Employee not found");
-        if(id.equals(me)) return ApiResponse.fail("You cannot delete your own account");
-        mapper.deleteById(id); return ApiResponse.ok();
+
+    @PutMapping("/{id}/status/{status}")
+    public ApiResponse<Void> setStatus(@RequestAttribute("employeeId") Integer me,
+                                       @PathVariable Integer id, @PathVariable Integer status) {
+        if (status != 0 && status != 1) {
+            throw new ApiException("The status must be 0 (disabled) or 1 (active)");
+        }
+        if (me.equals(id)) {
+            throw new ApiException("You cannot disable your own account");
+        }
+        Employee employee = employees.selectById(id);
+        if (employee == null) {
+            throw new ApiException("That employee no longer exists");
+        }
+        employee.setStatus(status);
+        employees.updateById(employee);
+        return ApiResponse.ok();
+    }
+
+    /** DELIVERY references EMPLOYEE, so anyone who has assigned a rider stays. */
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> delete(@RequestAttribute("employeeId") Integer me, @PathVariable Integer id) {
+        if (me.equals(id)) {
+            throw new ApiException("You cannot delete your own account");
+        }
+        if (employees.selectById(id) == null) {
+            throw new ApiException("That employee no longer exists");
+        }
+        long assignments = deliveries.selectCount(
+                new LambdaQueryWrapper<Delivery>().eq(Delivery::getEmployeeId, id));
+        if (assignments > 0) {
+            throw new ApiException("This employee has " + assignments
+                    + " delivery assignment(s) on record. Disable the account instead.");
+        }
+        employees.deleteById(id);
+        return ApiResponse.ok();
     }
 }

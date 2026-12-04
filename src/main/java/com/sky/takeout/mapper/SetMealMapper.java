@@ -1,5 +1,9 @@
 package com.sky.takeout.mapper;
+
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.sky.takeout.entity.Setmeal;
+import com.sky.takeout.entity.SetMeal;
 import org.apache.ibatis.annotations.Mapper;
-@Mapper public interface SetmealMapper extends BaseMapper<Setmeal> {}
+
+@Mapper
+public interface SetMealMapper extends BaseMapper<SetMeal> {
+}

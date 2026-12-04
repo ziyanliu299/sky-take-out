@@ -1,7 +1,22 @@
 package com.sky.takeout.entity;
+
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
-@Data public class Coupon { @TableId(type=IdType.AUTO) private Long id; private String code; private String name; private BigDecimal discountAmount; private BigDecimal thresholdAmount; private Integer totalStock; private Integer remainingStock; private Integer status; private LocalDateTime startTime; private LocalDateTime endTime; private LocalDateTime createTime; }
+import java.time.LocalDate;
+
+/** COUPON relation: a fixed-amount discount with a minimum spend and a
+ *  validity window. */
+@Data
+@TableName("COUPON")
+public class Coupon {
+    @TableId(value = "coupon_id", type = IdType.AUTO)
+    private Integer couponId;
+    private String couponCode;
+    private BigDecimal discountAmount;
+    private BigDecimal minSpend;
+    private LocalDate startDate;
+    private LocalDate endDate;
+}
