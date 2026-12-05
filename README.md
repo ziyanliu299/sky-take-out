@@ -70,8 +70,14 @@ Created by `sql/dbDML.sql`.
 
 | Role | Username | Password |
 | --- | --- | --- |
-| Employee | `admin`, `yinfei`, `kecheng`, `ziyan` | `admin123` |
+| Employee — shop manager | `admin` | `admin123` |
+| Employee — team members | `ryu`, `yinfei`, `kecheng`, `ziyan` | `admin123` |
+| Employee — other staff | `maria_s`, `james_o`, `priya_n` | `admin123` |
 | Customer | `alice_w`, `bob_chen`, `carol_li`, `frank_h` | `customer123` |
+
+`admin` is the shop's manager account and is not tied to anyone on the team;
+each of us has an ordinary employee account of our own. `daniel_r` also exists
+but is disabled, which is what the sign-in page refuses when you try it.
 
 ## Running it locally
 

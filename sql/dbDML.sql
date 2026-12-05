@@ -20,14 +20,15 @@ USE sky_takeout_p4;
 
 -- Employees (every active employee is an administrator)
 INSERT INTO EMPLOYEE (employee_id, username, password_hash, name, status) VALUES
-  (1, 'admin', '$2a$10$8uyUcTPM5GjkJ.c6EYY.ye4zlgchuIxZoJLQq3SgeBlTrgZQg/wC.', 'Ryu Hemingway', 1),
-  (2, 'yinfei', '$2a$10$HEKRNlc./M.V.IhdPlvav.VeE.iXiwouwIq2EN2oBWtOhDXrPwEWW', 'Yinfei Lu', 1),
-  (3, 'kecheng', '$2a$10$nk/22mys4gFm5ClQt.FeoubUw7XGNfq1GrjDW9imFbBxLxA8wMC0m', 'Kecheng Hu', 1),
-  (4, 'ziyan', '$2a$10$Nyfd3JqQus5evCQfuXh1DeweO8peU39dHaVwdwc4iktQHyR3End3m', 'Ziyan Liu', 1),
-  (5, 'maria_s', '$2a$10$H/kK0SYhI4/lctLUKCkbRu9qJd9f2V5Be73BkeSBMi7Le5ty.9GIq', 'Maria Santos', 1),
-  (6, 'james_o', '$2a$10$VuTg5nL0yUrba4TdvkUvceLb114aR3FQBfJwYk09my84.ViV6wz3u', 'James Okafor', 1),
-  (7, 'priya_n', '$2a$10$KQ4aL4d3.HRRODlvPXqYZ.srSVu7MgiM9kXRI4enXhZ06hiiSOlBC', 'Priya Nair', 1),
-  (8, 'daniel_r', '$2a$10$iaxhk.WzKW8OFUSZgJgb.OcVbyW2PhurOiT9nj.IDgp10N9dTtBQG', 'Daniel Reyes', 0);
+  (1, 'admin', '$2a$10$kvP0QJ4mcZKq/GYH.dlZQ.V19x3nStpA7HwdOWpGQaQaTPL2haw72', 'Shop Manager', 1),
+  (2, 'ryu', '$2a$10$R7KVCnHBkP52pTKSZvf7leHOZSe/URbdH45eL4GBb3iauTGBoRVQC', 'Ryu Hemingway', 1),
+  (3, 'yinfei', '$2a$10$A4DVNQWiXj9mCZi6vdEP7.wRTbRttNuq2yf.Xpatqcde2t9vI.7Ue', 'Yinfei Lu', 1),
+  (4, 'kecheng', '$2a$10$uBMgz8hfw8XPDAjgv03t8O2oLgJByAnD8CtrhiWjEqBw4erSgsviq', 'Kecheng Hu', 1),
+  (5, 'ziyan', '$2a$10$qm/gD8jnXEnTyYRwgtA7jO52sbbJlP/ohiUcPMKYHCb1Qm.66XiK2', 'Ziyan Liu', 1),
+  (6, 'maria_s', '$2a$10$vuJ8yMe8/Q47ZTrU7q7KeunIzbFm94Y5/YWx5FF8Is2aN4BkWUe8S', 'Maria Santos', 1),
+  (7, 'james_o', '$2a$10$4x8eDGOkqauprHbD0wRbk.T0wzPZNDsuvWvdUDvR4kDff.ffgoCii', 'James Okafor', 1),
+  (8, 'priya_n', '$2a$10$7rzK78rMYlnLBP07OXcZ2.Mf/gGmdOvMkQub5x8lN11zuMalwOdOe', 'Priya Nair', 1),
+  (9, 'daniel_r', '$2a$10$i4UUSc7uXYKtDt4TImbtLucKFdxXS.JEVSfXSuH0qGnOZyWmrQb3a', 'Daniel Reyes', 0);
 
 -- Shop status and delivery fee (single row)
 INSERT INTO SHOP (shop_id, is_open, delivery_fee) VALUES
