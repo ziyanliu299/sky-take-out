@@ -13,6 +13,30 @@ Sign the dashboard in as `admin` / `admin123` beforehand and leave it on the
 Overview page. Leave the customer tab signed out, so the login is part of the
 demonstration.
 
+### Reset the data before the real run
+
+Rehearsing changes the database. Section 3 assigns a rider, which makes that
+rider busy and puts a delivery in progress, and those are exactly the rows
+Q13b and Q14 report. Run through the demo twice without resetting and the
+query results will no longer match the expected output printed in the Phase 4
+report — which is the single most convincing thing we show.
+
+So after any rehearsal, restore the sample data:
+
+```bash
+gcloud compute ssh db-server --project=db-group1-skytakeout --zone=us-east1-b
+sudo mysql < ~/dbDROP.sql
+sudo mysql < ~/dbDDL.sql
+sudo mysql < ~/dbDML.sql
+sudo mysql < ~/fix_vm_hashes.sql    # real BCrypt hashes for the demo accounts
+exit
+```
+
+Then confirm on the **SQL Queries** page that Q4 returns 4 rows, Q13b returns
+6 and Q14 returns 1. If those three are right, everything else is too.
+
+Leave about five minutes for this before the session starts.
+
 ---
 
 ## 1. Introduction — 1 minute 30 — *Ryu*
