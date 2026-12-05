@@ -30,6 +30,12 @@ public class SecurityConfig {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // The two Vue builds are served from this application:
+                        // the customer site at / and the dashboard at /admin/.
+                        .requestMatchers(
+                                "/", "/index.html", "/assets/**", "/images/**",
+                                "/admin", "/admin/", "/admin/index.html", "/admin/assets/**",
+                                "/favicon.ico").permitAll()
                         .requestMatchers(
                                 "/api/admin/employee/login",
                                 "/api/user/login",

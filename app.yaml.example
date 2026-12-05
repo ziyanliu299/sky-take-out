@@ -1,0 +1,33 @@
+# App Engine deployment descriptor.
+#
+# Copy this file next to the packaged jar and fill in the real values, then
+# deploy that directory. Never commit the filled-in copy: it carries the
+# database password and the JWT secret.
+#
+#   ./build-frontends.sh
+#   mvn package -DskipTests
+#   mkdir -p target/deploy
+#   cp target/sky-take-out-0.0.1-SNAPSHOT.jar target/deploy/
+#   cp app.yaml.example target/deploy/app.yaml   # then edit it
+#   gcloud app deploy target/deploy/app.yaml --project=<project> --no-promote
+#
+# App Engine runs the single jar it finds in the deployment directory, so the
+# customer site, the admin dashboard and the REST API all come from one origin.
+
+runtime: java17
+instance_class: F2
+
+automatic_scaling:
+  max_instances: 2
+
+# Lets App Engine reach MySQL on the Compute Engine VM over its private IP.
+vpc_access_connector:
+  name: projects/<project>/locations/<region>/connectors/<connector>
+
+env_variables:
+  # The private IP of the database VM and the Phase 4 database.
+  DB_URL: "jdbc:mysql://<vm-private-ip>:3306/sky_takeout_p4?useUnicode=true&characterEncoding=utf-8&serverTimezone=America/New_York&sslMode=REQUIRED&allowPublicKeyRetrieval=true"
+  DB_USERNAME: "<database-user>"
+  DB_PASSWORD: "<database-password>"
+  # Any random string of at least 32 characters.
+  JWT_SECRET: "<jwt-secret>"

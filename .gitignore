@@ -25,3 +25,9 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Frontend build output copied in by build-frontends.sh
+src/main/resources/static/
+
+# Filled-in deployment descriptor (contains secrets)
+app.yaml
