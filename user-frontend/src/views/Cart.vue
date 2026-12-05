@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Minus, Plus, Trash2 } from 'lucide-vue-next'
-import { api, json } from '../api'
+import { api, json, money } from '../api'
 
 const router = useRouter()
 const cart = ref({ lines: [], subtotal: 0 })
@@ -93,14 +93,14 @@ onMounted(load)
     <div v-for="line in cart.lines" :key="line.cartItemId" class="cart-row">
       <div class="cart-name">
         <strong>{{ line.itemName }}</strong>
-        <span class="kicker">{{ line.itemType }} &middot; {{ line.unitPrice }} each</span>
+        <span class="kicker">{{ line.itemType }} &middot; {{ money(line.unitPrice) }} each</span>
       </div>
       <div class="stepper">
         <button @click="setQuantity(line, line.quantity - 1)"><Minus :size="15" /></button>
         <b>{{ line.quantity }}</b>
         <button @click="setQuantity(line, line.quantity + 1)"><Plus :size="15" /></button>
       </div>
-      <b>{{ line.lineTotal }}</b>
+      <b>{{ money(line.lineTotal) }}</b>
       <button class="icon-btn" title="Remove" @click="remove(line)"><Trash2 :size="16" /></button>
     </div>
   </div>
@@ -127,15 +127,15 @@ onMounted(load)
       <select v-model="couponId">
         <option :value="null">No coupon</option>
         <option v-for="c in coupons" :key="c.coupon_id" :value="c.coupon_id">
-          {{ c.coupon_code }} &mdash; {{ c.discount_amount }} off, minimum spend {{ c.min_spend }}
+          {{ c.coupon_code }} &mdash; {{ money(c.discount_amount) }} off, minimum spend {{ money(c.min_spend) }}
         </option>
       </select>
     </label>
 
-    <div class="activity-row"><span>Items subtotal</span><b>{{ cart.subtotal }}</b></div>
-    <div v-if="chosenCoupon" class="activity-row"><span>Coupon discount</span><b>-{{ chosenCoupon.discount_amount }}</b></div>
-    <div class="activity-row"><span>Delivery fee</span><b>{{ shop.deliveryFee }}</b></div>
-    <div class="activity-row"><span><strong>Total</strong></span><b>{{ total }}</b></div>
+    <div class="activity-row"><span>Items subtotal</span><b>{{ money(cart.subtotal) }}</b></div>
+    <div v-if="chosenCoupon" class="activity-row"><span>Coupon discount</span><b>-{{ money(chosenCoupon.discount_amount) }}</b></div>
+    <div class="activity-row"><span>Delivery fee</span><b>{{ money(shop.deliveryFee) }}</b></div>
+    <div class="activity-row"><span><strong>Total</strong></span><b>{{ money(total) }}</b></div>
 
     <button class="primary" :disabled="placing" @click="checkout">
       {{ placing ? 'Placing your order...' : 'Place Order' }}

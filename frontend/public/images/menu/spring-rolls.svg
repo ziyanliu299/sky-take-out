@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Spring Rolls">
+  <!-- Spring Rolls / rolls -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f1e8"/>
+      <stop offset="100%" stop-color="#e6e2d2"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#halo)"/>
+  <ellipse cx="200" cy="232" rx="118" ry="17" fill="#000" opacity=".07"/>
+  <g transform="translate(200 178) scale(1.16) translate(-200 -178)">
+  <ellipse cx="200" cy="202" rx="118" ry="40" fill="#efece4"/>
+  <ellipse cx="200" cy="196" rx="118" ry="40" fill="#ffffff"/>
+  <ellipse cx="200" cy="196" rx="92" ry="29" fill="none"
+           stroke="#efece4" stroke-width="2"/>
+  <g transform="rotate(-18 146 178)"><rect x="133" y="148" width="26" height="58" rx="13" fill="#e8a94d" stroke="#c9842f" stroke-width="2"/><path d="M139 158 l14 0" stroke="#c9842f" stroke-width="2" stroke-linecap="round"/></g>
+  <g transform="rotate(-7 182 192)"><rect x="169" y="162" width="26" height="58" rx="13" fill="#e8a94d" stroke="#c9842f" stroke-width="2"/><path d="M175 172 l14 0" stroke="#c9842f" stroke-width="2" stroke-linecap="round"/></g>
+  <g transform="rotate(4 218 178)"><rect x="205" y="148" width="26" height="58" rx="13" fill="#e8a94d" stroke="#c9842f" stroke-width="2"/><path d="M211 158 l14 0" stroke="#c9842f" stroke-width="2" stroke-linecap="round"/></g>
+  <g transform="rotate(15 254 192)"><rect x="241" y="162" width="26" height="58" rx="13" fill="#e8a94d" stroke="#c9842f" stroke-width="2"/><path d="M247 172 l14 0" stroke="#c9842f" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M262 196 q-14 -10 -22 -3 q6 12 22 3 Z" fill="#5f9b4a"/>
+  <path d="M262 196 q12 -12 22 -6 q-5 13 -22 6 Z" fill="#5f9b4a" opacity=".85"/>
+  </g>
+</svg>

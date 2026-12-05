@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Noodle Lunch Set">
+  <!-- Noodle Lunch Set / noodle_set -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4ee"/>
+      <stop offset="100%" stop-color="#dce9dd"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#halo)"/>
+  <ellipse cx="200" cy="232" rx="118" ry="17" fill="#000" opacity=".07"/>
+  <g transform="translate(200 178) scale(1.16) translate(-200 -178)">
+  <path d="M86 158 a86 74 0 0 0 172 0 Z" fill="#f3eee4"/>
+  <path d="M86 158 a86 74 0 0 0 172 0 Z" fill="#000" opacity=".06"/>
+  <ellipse cx="172" cy="158" rx="79" ry="19" fill="#d9682f"/>
+  <path d="M108 150 q32 -14 64 0 q32 14 64 0" fill="none" stroke="#f6e2ad" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M108 154 q32 -14 64 0 q32 14 64 0" fill="none" stroke="#f6e2ad" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M108 158 q32 -14 64 0 q32 14 64 0" fill="none" stroke="#f6e2ad" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M108 162 q32 -14 64 0 q32 14 64 0" fill="none" stroke="#f6e2ad" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M108 166 q32 -14 64 0 q32 14 64 0" fill="none" stroke="#f6e2ad" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M108 170 q32 -14 64 0 q32 14 64 0" fill="none" stroke="#f6e2ad" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M206 146 q-14 -10 -22 -3 q6 12 22 3 Z" fill="#5f9b4a"/>
+  <path d="M206 146 q12 -12 22 -6 q-5 13 -22 6 Z" fill="#5f9b4a" opacity=".85"/>
+  <ellipse cx="172" cy="158" rx="86" ry="22" fill="none" stroke="#fbfaf7" stroke-width="9"/>
+  <ellipse cx="172" cy="158" rx="86" ry="22" fill="none" stroke="#e3ded3" stroke-width="2"/>
+  <ellipse cx="312" cy="206" rx="52" ry="19" fill="#efece4"/>
+  <ellipse cx="312" cy="202" rx="52" ry="19" fill="#ffffff"/>
+  <ellipse cx="303" cy="195" rx="8" ry="6.24" fill="#e8a94d" stroke="#c9842f" stroke-width="2" transform="rotate(3 303 195)"/>
+  <ellipse cx="304" cy="199" rx="9" ry="7.0200000000000005" fill="#e8a94d" stroke="#c9842f" stroke-width="2" transform="rotate(-20 304 199)"/>
+  <ellipse cx="308" cy="192" rx="8" ry="6.24" fill="#e8a94d" stroke="#c9842f" stroke-width="2" transform="rotate(-9 308 192)"/>
+  <ellipse cx="293" cy="202" rx="10" ry="7.800000000000001" fill="#e8a94d" stroke="#c9842f" stroke-width="2" transform="rotate(-6 293 202)"/>
+  <ellipse cx="326" cy="205" rx="10" ry="7.800000000000001" fill="#e8a94d" stroke="#c9842f" stroke-width="2" transform="rotate(-34 326 205)"/>
+  <path d="M146 94 c-9 -11 9 -18 0 -30 c-8 -10 7 -16 2 -24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <path d="M172 94 c-9 -11 9 -18 0 -30 c-8 -10 7 -16 2 -24" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  </g>
+</svg>

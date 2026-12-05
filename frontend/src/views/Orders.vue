@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Eye, Check, Ban } from 'lucide-vue-next'
-import { api, json } from '../api'
+import { api, json, money } from '../api'
 import Modal from '../components/Modal.vue'
 import Toast from '../components/Toast.vue'
 
@@ -96,7 +96,7 @@ onMounted(load)
           <td><strong>{{ row.orderNumber }}</strong></td>
           <td>{{ (row.orderTime || '').replace('T', ' ') }}</td>
           <td>{{ row.recipientName }}</td>
-          <td class="price">{{ row.totalAmount }}</td>
+          <td class="price">{{ money(row.totalAmount) }}</td>
           <td><span class="status" :class="row.paymentStatus === 'Paid' ? 'on' : 'off'">{{ row.paymentStatus }}</span></td>
           <td><span class="status on">{{ row.orderStatus }}</span></td>
           <td class="actions">
@@ -133,17 +133,17 @@ onMounted(load)
             <tr v-for="item in detail.items" :key="item.itemNo">
               <td>{{ item.itemNo }}</td>
               <td>{{ item.itemName }}</td>
-              <td class="price">{{ item.unitPrice }}</td>
+              <td class="price">{{ money(item.unitPrice) }}</td>
               <td>{{ item.quantity }}</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p class="detail-line"><span>Items subtotal</span><strong>{{ detail.order.originalAmount }}</strong></p>
-      <p class="detail-line"><span>Coupon discount</span><strong>-{{ detail.order.discountAmount }}</strong></p>
-      <p class="detail-line"><span>Delivery fee</span><strong>{{ detail.order.deliveryFee }}</strong></p>
-      <p class="detail-line detail-total"><span>Total</span><strong>{{ detail.order.totalAmount }}</strong></p>
+      <p class="detail-line"><span>Items subtotal</span><strong>{{ money(detail.order.originalAmount) }}</strong></p>
+      <p class="detail-line"><span>Coupon discount</span><strong>-{{ money(detail.order.discountAmount) }}</strong></p>
+      <p class="detail-line"><span>Delivery fee</span><strong>{{ money(detail.order.deliveryFee) }}</strong></p>
+      <p class="detail-line detail-total"><span>Total</span><strong>{{ money(detail.order.totalAmount) }}</strong></p>
 
       <p v-if="detail.completion" class="eyebrow">
         COMPLETED_ORDER row written by trg_orders_after_update at

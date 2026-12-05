@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { TicketPercent } from 'lucide-vue-next'
-import { api } from '../api'
+import { api, money } from '../api'
 
 const available = ref([])
 const mine = ref([])
@@ -52,7 +52,7 @@ onMounted(load)
         <TicketPercent :size="18" />
         <strong>{{ coupon.coupon_code }}</strong>
       </div>
-      <p>{{ coupon.discount_amount }} off, minimum spend {{ coupon.min_spend }}</p>
+      <p>{{ money(coupon.discount_amount) }} off, minimum spend {{ money(coupon.min_spend) }}</p>
       <p class="muted">Valid {{ coupon.start_date }} to {{ coupon.end_date }}</p>
       <button class="primary" @click="claim(coupon)">Claim</button>
     </article>
@@ -66,7 +66,7 @@ onMounted(load)
         <strong>{{ coupon.coupon_code }}</strong>
         <span class="kicker" :class="coupon.status === 'Unused' ? 'green' : 'muted'">{{ coupon.status }}</span>
       </div>
-      <p>{{ coupon.discount_amount }} off, minimum spend {{ coupon.min_spend }}</p>
+      <p>{{ money(coupon.discount_amount) }} off, minimum spend {{ money(coupon.min_spend) }}</p>
       <p class="muted">
         Valid {{ coupon.start_date }} to {{ coupon.end_date }}
         <template v-if="!Number(coupon.in_window)"> &middot; not valid today</template>

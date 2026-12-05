@@ -49,3 +49,13 @@ export async function api(path, options = {}) {
 }
 
 export const json = data => JSON.stringify(data)
+
+/**
+ * Formats an amount as US dollars. Prices arrive from MySQL DECIMAL columns,
+ * which Jackson serialises as numbers, so they need both the symbol and two
+ * decimal places before they are shown.
+ */
+export function money(value) {
+  const amount = Number(value)
+  return Number.isFinite(amount) ? '$' + amount.toFixed(2) : '$0.00'
+}

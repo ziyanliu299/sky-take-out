@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { api, json } from '../api'
+import { api, json, money } from '../api'
 
 const rows = ref([])
 const error = ref('')
@@ -64,15 +64,15 @@ onMounted(load)
 
     <div v-for="item in view.items" :key="item.itemNo" class="activity-row">
       <span>{{ item.itemName }} &times; {{ item.quantity }}</span>
-      <b>{{ item.unitPrice }}</b>
+      <b>{{ money(item.unitPrice) }}</b>
     </div>
 
-    <div class="activity-row"><span>Items subtotal</span><b>{{ view.order.originalAmount }}</b></div>
+    <div class="activity-row"><span>Items subtotal</span><b>{{ money(view.order.originalAmount) }}</b></div>
     <div v-if="Number(view.order.discountAmount) > 0" class="activity-row">
-      <span>Coupon discount</span><b>-{{ view.order.discountAmount }}</b>
+      <span>Coupon discount</span><b>-{{ money(view.order.discountAmount) }}</b>
     </div>
-    <div class="activity-row"><span>Delivery fee</span><b>{{ view.order.deliveryFee }}</b></div>
-    <div class="activity-row"><span><strong>Total</strong></span><b>{{ view.order.totalAmount }}</b></div>
+    <div class="activity-row"><span>Delivery fee</span><b>{{ money(view.order.deliveryFee) }}</b></div>
+    <div class="activity-row"><span><strong>Total</strong></span><b>{{ money(view.order.totalAmount) }}</b></div>
 
     <p class="delivery-info">{{ view.order.recipientName }} &middot; {{ view.order.recipientAddress }}</p>
 

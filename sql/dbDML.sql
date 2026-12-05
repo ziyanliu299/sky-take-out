@@ -46,27 +46,27 @@ INSERT INTO CATEGORY (category_id, category_name, category_type) VALUES
 
 -- Dishes (status: 1 available, 0 unavailable)
 INSERT INTO DISH (dish_id, dish_name, price, image_url, status, category_id) VALUES
-  (1, 'Kung Pao Chicken', 28.00, 'https://storage.googleapis.com/sky-takeout-images/dish/1.jpg', 1, 1),
-  (2, 'Mapo Tofu', 22.00, 'https://storage.googleapis.com/sky-takeout-images/dish/2.jpg', 1, 1),
-  (3, 'Sichuan Boiled Pork Slices', 38.00, 'https://storage.googleapis.com/sky-takeout-images/dish/3.jpg', 1, 1),
-  (4, 'Sweet and Sour Pork', 32.00, 'https://storage.googleapis.com/sky-takeout-images/dish/4.jpg', 0, 1),
-  (5, 'Shrimp Fried Rice', 24.00, 'https://storage.googleapis.com/sky-takeout-images/dish/5.jpg', 1, 2),
-  (6, 'Spicy Noodle Soup', 22.00, 'https://storage.googleapis.com/sky-takeout-images/dish/6.jpg', 1, 4),
-  (7, 'Spring Rolls', 12.00, 'https://storage.googleapis.com/sky-takeout-images/dish/7.jpg', 1, 3),
-  (8, 'Cola', 5.00, 'https://storage.googleapis.com/sky-takeout-images/dish/8.jpg', 1, 5),
-  (9, 'Mango Pudding', 9.00, 'https://storage.googleapis.com/sky-takeout-images/dish/9.jpg', 1, 6),
-  (10, 'Hot and Sour Soup', 15.00, 'https://storage.googleapis.com/sky-takeout-images/dish/10.jpg', 0, 4);
+  (1, 'Kung Pao Chicken', 28.00, '/images/menu/kung-pao-chicken.svg', 1, 1),
+  (2, 'Mapo Tofu', 22.00, '/images/menu/mapo-tofu.svg', 1, 1),
+  (3, 'Sichuan Boiled Pork Slices', 38.00, '/images/menu/sichuan-boiled-pork-slices.svg', 1, 1),
+  (4, 'Sweet and Sour Pork', 32.00, '/images/menu/sweet-and-sour-pork.svg', 0, 1),
+  (5, 'Shrimp Fried Rice', 24.00, '/images/menu/shrimp-fried-rice.svg', 1, 2),
+  (6, 'Spicy Noodle Soup', 22.00, '/images/menu/spicy-noodle-soup.svg', 1, 4),
+  (7, 'Spring Rolls', 12.00, '/images/menu/spring-rolls.svg', 1, 3),
+  (8, 'Cola', 5.00, '/images/menu/cola.svg', 1, 5),
+  (9, 'Mango Pudding', 9.00, '/images/menu/mango-pudding.svg', 1, 6),
+  (10, 'Hot and Sour Soup', 15.00, '/images/menu/hot-and-sour-soup.svg', 0, 4);
 
 -- Set meals
 INSERT INTO SET_MEAL (setmeal_id, setmeal_name, price, image_url, status, category_id) VALUES
-  (1, 'Kung Pao Combo', 35.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/1.jpg', 1, 7),
-  (2, 'Mapo Tofu Combo', 29.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/2.jpg', 1, 7),
-  (3, 'Boiled Pork Combo', 45.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/3.jpg', 1, 7),
-  (4, 'Noodle Lunch Set', 26.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/4.jpg', 1, 7),
-  (5, 'Family Feast for Four', 128.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/5.jpg', 1, 8),
-  (6, 'Couple''s Dinner', 78.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/6.jpg', 1, 8),
-  (7, 'Sweet and Sour Combo', 40.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/7.jpg', 0, 7),
-  (8, 'Snack Platter', 30.00, 'https://storage.googleapis.com/sky-takeout-images/setmeal/8.jpg', 1, 8);
+  (1, 'Kung Pao Combo', 35.00, '/images/menu/kung-pao-combo.svg', 1, 7),
+  (2, 'Mapo Tofu Combo', 29.00, '/images/menu/mapo-tofu-combo.svg', 1, 7),
+  (3, 'Boiled Pork Combo', 45.00, '/images/menu/boiled-pork-combo.svg', 1, 7),
+  (4, 'Noodle Lunch Set', 26.00, '/images/menu/noodle-lunch-set.svg', 1, 7),
+  (5, 'Family Feast for Four', 128.00, '/images/menu/family-feast-for-four.svg', 1, 8),
+  (6, 'Couple''s Dinner', 78.00, '/images/menu/couple-s-dinner.svg', 1, 8),
+  (7, 'Sweet and Sour Combo', 40.00, '/images/menu/sweet-and-sour-combo.svg', 0, 7),
+  (8, 'Snack Platter', 30.00, '/images/menu/snack-platter.svg', 1, 8);
 
 -- Dishes contained in each set meal
 INSERT INTO SETMEAL_DISH (setmeal_id, dish_id, quantity) VALUES

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Kung Pao Chicken">
+  <!-- Kung Pao Chicken / stir_fry -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f0f6"/>
+      <stop offset="100%" stop-color="#ebdcea"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#halo)"/>
+  <ellipse cx="200" cy="232" rx="118" ry="17" fill="#000" opacity=".07"/>
+  <g transform="translate(200 178) scale(1.16) translate(-200 -178)">
+  <ellipse cx="200" cy="202" rx="118" ry="40" fill="#efece4"/>
+  <ellipse cx="200" cy="196" rx="118" ry="40" fill="#ffffff"/>
+  <ellipse cx="200" cy="196" rx="92" ry="29" fill="none"
+           stroke="#efece4" stroke-width="2"/>
+  <ellipse cx="226" cy="187" rx="13" ry="10.14" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(7 226 187)"/>
+  <ellipse cx="200" cy="194" rx="14" ry="10.92" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-33 200 194)"/>
+  <ellipse cx="275" cy="191" rx="12" ry="9.36" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-35 275 191)"/>
+  <ellipse cx="222" cy="194" rx="11" ry="8.58" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(30 222 194)"/>
+  <ellipse cx="209" cy="204" rx="14" ry="10.92" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-20 209 204)"/>
+  <ellipse cx="147" cy="181" rx="16" ry="12.48" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-16 147 181)"/>
+  <ellipse cx="212" cy="172" rx="13" ry="10.14" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(14 212 172)"/>
+  <ellipse cx="207" cy="191" rx="15" ry="11.700000000000001" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(15 207 191)"/>
+  <ellipse cx="201" cy="205" rx="12" ry="9.36" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-11 201 205)"/>
+  <ellipse cx="273" cy="187" rx="12" ry="9.36" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-20 273 187)"/>
+  <ellipse cx="261" cy="185" rx="12" ry="9.36" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(9 261 185)"/>
+  <ellipse cx="145" cy="194" rx="14" ry="10.92" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(26 145 194)"/>
+  <ellipse cx="142" cy="196" rx="16" ry="12.48" fill="#b4652f" stroke="#8d4a1d" stroke-width="2" transform="rotate(-26 142 196)"/>
+  <ellipse cx="237" cy="195" rx="8" ry="6.24" fill="#e0a33a" transform="rotate(-31 237 195)"/>
+  <ellipse cx="269" cy="181" rx="7" ry="5.46" fill="#e0a33a" transform="rotate(-19 269 181)"/>
+  <ellipse cx="185" cy="209" rx="6" ry="4.68" fill="#e0a33a" transform="rotate(22 185 209)"/>
+  <ellipse cx="231" cy="183" rx="7" ry="5.46" fill="#e0a33a" transform="rotate(-3 231 183)"/>
+  <ellipse cx="163" cy="203" rx="9" ry="7.0200000000000005" fill="#e0a33a" transform="rotate(2 163 203)"/>
+  <ellipse cx="247" cy="196" rx="8" ry="6.24" fill="#e0a33a" transform="rotate(30 247 196)"/>
+  <g transform="rotate(-16 150 176)"><path d="M134 176 q8 -11 18 -8 q12 4 14 8 q-10 9 -18 8 q-10 -1 -14 -8 Z" fill="#cf3b22"/><path d="M164 174 l8 -6" stroke="#5c8a3a" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+  <g transform="rotate(14 252 196)"><path d="M236 196 q8 -11 18 -8 q12 4 14 8 q-10 9 -18 8 q-10 -1 -14 -8 Z" fill="#cf3b22"/><path d="M266 194 l8 -6" stroke="#5c8a3a" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+  <path d="M206 170 q-14 -10 -22 -3 q6 12 22 3 Z" fill="#5f9b4a"/>
+  <path d="M206 170 q12 -12 22 -6 q-5 13 -22 6 Z" fill="#5f9b4a" opacity=".85"/>
+  </g>
+</svg>

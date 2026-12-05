@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Plus } from 'lucide-vue-next'
-import { api, json, session } from '../api'
+import { api, json, session, money } from '../api'
 
 const router = useRouter()
 const items = ref([])
@@ -75,7 +75,7 @@ onMounted(load)
         <strong>{{ item.item_name }}</strong>
         <span class="kicker">{{ item.category_name }}</span>
         <div class="order-bottom">
-          <b>{{ item.price }}</b>
+          <b>{{ money(item.price) }}</b>
           <button class="add-btn" @click="add(item)"><Plus :size="16" /></button>
         </div>
       </div>

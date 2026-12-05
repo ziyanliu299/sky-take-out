@@ -34,7 +34,8 @@ public class SecurityConfig {
                         // the customer site at / and the dashboard at /admin/.
                         .requestMatchers(
                                 "/", "/index.html", "/assets/**", "/images/**",
-                                "/admin", "/admin/", "/admin/index.html", "/admin/assets/**",
+                                "/admin", "/admin/", "/admin/index.html",
+                                "/admin/assets/**", "/admin/images/**",
                                 "/favicon.ico").permitAll()
                         .requestMatchers(
                                 "/api/admin/employee/login",

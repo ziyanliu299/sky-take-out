@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { ShoppingBag, CircleDollarSign, Clock3, CheckCircle2 } from 'lucide-vue-next'
-import { api } from '../api'
+import { api, money } from '../api'
 
 const stats = ref({ byStatus: [], totals: {} })
 const error = ref('')
@@ -58,7 +58,7 @@ onMounted(load)
       <span class="metric-icon red"><CircleDollarSign /></span>
       <div>
         <label>Completed Revenue</label>
-        <strong>{{ stats.totals?.completed_revenue ?? 0 }}</strong>
+        <strong>{{ money(stats.totals?.completed_revenue ?? 0) }}</strong>
       </div>
     </article>
   </div>
@@ -74,7 +74,7 @@ onMounted(load)
           <tr v-for="row in byStatus" :key="row.order_status">
             <td><span class="status on">{{ row.order_status }}</span></td>
             <td>{{ row.order_count }}</td>
-            <td class="price">{{ row.amount }}</td>
+            <td class="price">{{ money(row.amount) }}</td>
           </tr>
           <tr v-if="!byStatus.length"><td colspan="3">No orders yet.</td></tr>
         </tbody>

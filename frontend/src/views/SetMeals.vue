@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Plus, Pencil, Power, Trash2 } from 'lucide-vue-next'
-import { api, json } from '../api'
+import { api, json, money } from '../api'
 import Modal from '../components/Modal.vue'
 import Toast from '../components/Toast.vue'
 
@@ -113,13 +113,16 @@ onMounted(() => { load(); loadLookups() })
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Set meal</th><th>Category</th><th>Price</th><th>Status</th><th class="actions">Actions</th></tr>
+        <tr><th></th><th>Set meal</th><th>Category</th><th>Price</th><th>Status</th><th class="actions">Actions</th></tr>
       </thead>
       <tbody>
         <tr v-for="row in rows" :key="row.setmealId">
+          <td class="thumb-cell">
+            <img v-if="row.imageUrl" class="thumb" :src="row.imageUrl" :alt="row.setmealName" />
+          </td>
           <td><strong>{{ row.setmealName }}</strong></td>
           <td>{{ categoryName(row.categoryId) }}</td>
-          <td class="price">{{ row.price }}</td>
+          <td class="price">{{ money(row.price) }}</td>
           <td><span class="status" :class="row.status ? 'on' : 'off'">{{ row.status ? 'Available' : 'Unavailable' }}</span></td>
           <td class="actions">
             <button title="Edit" @click="edit(row)"><Pencil /></button>
@@ -127,7 +130,7 @@ onMounted(() => { load(); loadLookups() })
             <button title="Delete" class="danger" @click="remove(row)"><Trash2 /></button>
           </td>
         </tr>
-        <tr v-if="!rows.length"><td colspan="5">No set meals yet.</td></tr>
+        <tr v-if="!rows.length"><td colspan="6">No set meals yet.</td></tr>
       </tbody>
     </table>
   </div>

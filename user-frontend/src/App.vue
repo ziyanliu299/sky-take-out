@@ -55,7 +55,9 @@ onMounted(loadShop)
       </div>
     </header>
 
-    <main class="layout">
+    <!-- The sign-in page is a single centred card, so it opts out of the
+         two-column layout the rest of the site uses. -->
+    <main :class="['layout', { 'layout-single': route.path === '/login' }]">
       <router-view />
     </main>
 

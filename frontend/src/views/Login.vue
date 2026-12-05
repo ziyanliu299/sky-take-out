@@ -5,7 +5,7 @@ import { Store } from 'lucide-vue-next'
 import { api, json, session } from '../api'
 
 const router = useRouter()
-const username = ref('admin')
+const username = ref('')
 const password = ref('')
 const error = ref('')
 const busy = ref(false)
@@ -42,7 +42,7 @@ async function submit() {
       <form @submit.prevent="submit">
         <label>
           Username
-          <input v-model="username" autocomplete="username" placeholder="admin" />
+          <input v-model="username" autocomplete="username" placeholder="Your username" />
         </label>
         <label>
           Password

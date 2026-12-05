@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Tags, UtensilsCrossed, PackageOpen, ClipboardList,
   LogOut, Store, Menu, X, Bike, TicketPercent, UserCog, Terminal, Database
 } from 'lucide-vue-next'
-import { api, json, session } from '../api'
+import { api, json, session, money } from '../api'
 import Overview from './Overview.vue'
 import Categories from './Categories.vue'
 import Dishes from './Dishes.vue'
@@ -107,7 +107,7 @@ onMounted(loadShop)
           <strong>{{ title }}</strong>
         </div>
         <div class="top-actions">
-          <span class="top-label">Delivery fee {{ shop.deliveryFee }}</span>
+          <span class="top-label">Delivery fee {{ money(shop.deliveryFee) }}</span>
           <button class="shop-switch" :class="{ closed: !shop.isOpen }" @click="toggleShop">
             <i></i>{{ shop.isOpen ? 'Open' : 'Closed' }}
           </button>

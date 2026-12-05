@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Cola">
+  <!-- Cola / drink -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef6e8"/>
+      <stop offset="100%" stop-color="#f7e6c4"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#halo)"/>
+  <g transform="translate(200 178) scale(1.16) translate(-200 -178)">
+  <ellipse cx="200" cy="248" rx="72" ry="12" fill="#000" opacity=".07"/>
+  <path d="M152 92 L166 232 q34 10 68 0 L248 92 Z" fill="#ffffff" opacity=".55"/>
+  <path d="M157 112 L169 228 q31 9 62 0 L243 112 Z" fill="#6b3a21"/>
+  <circle cx="208" cy="137" r="3" fill="#ffffff" opacity=".3"/>
+  <circle cx="232" cy="162" r="4" fill="#ffffff" opacity=".3"/>
+  <circle cx="188" cy="176" r="4" fill="#ffffff" opacity=".3"/>
+  <circle cx="218" cy="167" r="5" fill="#ffffff" opacity=".3"/>
+  <circle cx="204" cy="201" r="6" fill="#ffffff" opacity=".3"/>
+  <circle cx="203" cy="165" r="4" fill="#ffffff" opacity=".3"/>
+  <circle cx="200" cy="197" r="3" fill="#ffffff" opacity=".3"/>
+  <circle cx="179" cy="190" r="3" fill="#ffffff" opacity=".3"/>
+  <path d="M152 92 L248 92" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <rect x="206" y="52" width="11" height="78" rx="5" fill="#d8443a" transform="rotate(12 211 90)"/>
+  <ellipse cx="200" cy="92" rx="48" ry="11" fill="#ffffff" opacity=".75"/>
+  </g>
+</svg>

@@ -5,7 +5,7 @@ import { api, json, session } from '../api'
 
 const router = useRouter()
 const mode = ref('login')
-const username = ref('alice_w')
+const username = ref('')
 const password = ref('')
 const error = ref('')
 const busy = ref(false)
@@ -41,7 +41,7 @@ async function submit() {
     <form @submit.prevent="submit">
       <label>
         Username
-        <input v-model="username" autocomplete="username" />
+        <input v-model="username" autocomplete="username" placeholder="Your username" />
       </label>
       <label>
         Password

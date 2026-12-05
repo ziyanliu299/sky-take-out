@@ -25,3 +25,25 @@
 .wide{max-width:90px}
 .plain-section code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3c4d47}
 @media (max-width:900px){.query-console{grid-template-columns:1fr}}
+
+/* --- Menu thumbnails in the dish and set meal tables --- */
+.thumb{width:56px;height:42px;border-radius:7px;object-fit:cover;background:#eef2f0;display:block}
+td.thumb-cell{width:68px}
+
+/* --- Sign-in page ---
+   The page used to be a two-column hero with the panel pinned to a 440px
+   right-hand column. The brand mark now sits inside the panel, so the page
+   holds a single card and centres it instead. --- */
+.login-page{display:grid;grid-template-columns:1fr;place-items:center;min-height:100vh;padding:40px 20px}
+.login-panel{margin:0;width:min(460px,100%);max-width:460px;padding:44px 40px}
+.login-panel .primary.full{width:100%;margin-top:10px}
+.login-panel .eyebrow{display:block;margin-top:18px;text-align:center;color:#7a8a83;font-size:12.5px}
+@media (max-width:520px){.login-panel{padding:30px 22px}}
+
+/* The brand block used to head a full-height hero column, so its 10% padding
+   and stacked mark left a gap inside the card. Lay it out as one centred row. */
+.login-panel .login-brand{display:flex;align-items:center;justify-content:center;gap:14px;padding:0;margin:0 0 28px}
+.login-panel .brand-mark{width:50px;height:50px;border-radius:14px;margin:0;flex:none}
+.login-panel .login-brand strong{display:block;font-size:21px;color:#16483a;line-height:1.25}
+.login-panel .login-brand p{margin:2px 0 0;font-size:13px;color:#7a8a83}
+.login-panel .eyebrow{letter-spacing:0;font-weight:500;line-height:1.5}

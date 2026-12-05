@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Mapo Tofu Combo">
+  <!-- Mapo Tofu Combo / platter -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef4ee"/>
+      <stop offset="100%" stop-color="#dce9dd"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect width="400" height="300" fill="url(#halo)"/>
+  <ellipse cx="200" cy="232" rx="118" ry="17" fill="#000" opacity=".07"/>
+  <g transform="translate(200 178) scale(1.16) translate(-200 -178)">
+  <ellipse cx="200" cy="240" rx="136" ry="18" fill="#000" opacity=".07"/>
+  <rect x="58" y="120" width="284" height="118" rx="24" fill="#ffffff"/>
+  <rect x="58" y="120" width="284" height="118" rx="24" fill="none" stroke="#efece4" stroke-width="3"/>
+  <ellipse cx="200" cy="186" rx="52" ry="33" fill="#efece4"/>
+  <ellipse cx="200" cy="180" rx="52" ry="33" fill="#fdfcf9"/>
+  <ellipse cx="200" cy="180" rx="40" ry="24" fill="#c8402a"/>
+  <ellipse cx="210" cy="183" rx="9" ry="7.0200000000000005" fill="#f3e4bd" transform="rotate(24 210 183)"/>
+  <ellipse cx="205" cy="193" rx="11" ry="8.58" fill="#f3e4bd" transform="rotate(-5 205 193)"/>
+  <ellipse cx="199" cy="170" rx="8" ry="6.24" fill="#f3e4bd" transform="rotate(-24 199 170)"/>
+  <ellipse cx="185" cy="188" rx="9" ry="7.0200000000000005" fill="#f3e4bd" transform="rotate(-30 185 188)"/>
+  <ellipse cx="180" cy="186" rx="11" ry="8.58" fill="#f3e4bd" transform="rotate(11 180 186)"/>
+  <ellipse cx="186" cy="171" rx="9" ry="7.0200000000000005" fill="#f3e4bd" transform="rotate(-30 186 171)"/>
+  <ellipse cx="199" cy="181" rx="10" ry="7.800000000000001" fill="#f3e4bd" transform="rotate(-1 199 181)"/>
+  <ellipse cx="183" cy="182" rx="7" ry="5.46" fill="#f3e4bd" transform="rotate(26 183 182)"/>
+  <ellipse cx="110" cy="190" rx="34" ry="22" fill="#efece4"/>
+  <ellipse cx="110" cy="185" rx="34" ry="22" fill="#fdfcf9"/>
+  <ellipse cx="110" cy="185" rx="25" ry="15" fill="#e07a2f"/>
+  <ellipse cx="108" cy="185" rx="6" ry="4.68" fill="#f0a24b" transform="rotate(25 108 185)"/>
+  <ellipse cx="105" cy="188" rx="7" ry="5.46" fill="#f0a24b" transform="rotate(32 105 188)"/>
+  <ellipse cx="113" cy="191" rx="7" ry="5.46" fill="#f0a24b" transform="rotate(-17 113 191)"/>
+  <ellipse cx="108" cy="193" rx="5" ry="3.9000000000000004" fill="#f0a24b" transform="rotate(-9 108 193)"/>
+  <ellipse cx="116" cy="191" rx="8" ry="6.24" fill="#f0a24b" transform="rotate(-28 116 191)"/>
+  <ellipse cx="290" cy="190" rx="34" ry="22" fill="#efece4"/>
+  <ellipse cx="290" cy="185" rx="34" ry="22" fill="#fdfcf9"/>
+  <ellipse cx="290" cy="185" rx="25" ry="15" fill="#5f9b4a"/>
+  <ellipse cx="296" cy="187" rx="8" ry="6.24" fill="#dcecd2" transform="rotate(7 296 187)"/>
+  <ellipse cx="287" cy="188" rx="5" ry="3.9000000000000004" fill="#dcecd2" transform="rotate(37 287 188)"/>
+  <ellipse cx="282" cy="181" rx="8" ry="6.24" fill="#dcecd2" transform="rotate(6 282 181)"/>
+  <ellipse cx="277" cy="185" rx="8" ry="6.24" fill="#dcecd2" transform="rotate(-35 277 185)"/>
+  <ellipse cx="279" cy="185" rx="5" ry="3.9000000000000004" fill="#dcecd2" transform="rotate(33 279 185)"/>
+  </g>
+</svg>

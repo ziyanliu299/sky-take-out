@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { Plus, Pencil, Trash2 } from 'lucide-vue-next'
-import { api, json } from '../api'
+import { api, json, money } from '../api'
 import Modal from '../components/Modal.vue'
 import Toast from '../components/Toast.vue'
 
@@ -77,8 +77,8 @@ onMounted(load)
       <tbody>
         <tr v-for="row in rows" :key="row.couponId">
           <td><strong>{{ row.couponCode }}</strong></td>
-          <td class="price">{{ row.discountAmount }}</td>
-          <td class="price">{{ row.minSpend }}</td>
+          <td class="price">{{ money(row.discountAmount) }}</td>
+          <td class="price">{{ money(row.minSpend) }}</td>
           <td>{{ row.startDate }}</td>
           <td>{{ row.endDate }}</td>
           <td class="actions">
