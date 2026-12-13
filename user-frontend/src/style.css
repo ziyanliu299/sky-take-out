@@ -58,3 +58,29 @@
 .section-heading{display:block;margin-bottom:6px;font-size:23px}
 .muted{color:#7d8b84;font-size:13.5px}
 .empty{color:#8b9993;text-align:center;padding:40px 0}
+
+/* --- Navigation on wide screens ---
+   The inherited stylesheet hid the tab bar above 760px, because the original
+   single-page layout had a sidebar instead. This site is routed page by page,
+   so without the bar a desktop visitor cannot reach Orders, Coupons or
+   Addresses. On wide screens the same bar sits under the header as a row of
+   tabs; on narrow screens it stays fixed at the bottom as before. --- */
+@media (min-width:761px){
+  .app{display:flex;flex-direction:column}
+  .top{order:0}
+  .bottom-nav{order:1;display:flex;justify-content:center;gap:4px;position:sticky;top:68px;z-index:3;
+    height:52px;background:#fff;border-bottom:1px solid #e7ece8}
+  .layout{order:2;width:100%}
+  .bottom-nav button{display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 18px;
+    background:none;color:#61756b;font-size:14px;border-bottom:2px solid transparent}
+  .bottom-nav button:hover{color:#e95732}
+  .bottom-nav button.active{color:#e95732;border-bottom-color:#e95732;font-weight:600}
+}
+
+/* --- Header ---
+   An older ".brand span" rule was written for a 35px icon tile and also caught
+   the tagline, squeezing it into an orange square. The tagline is plain text
+   again, and the shop status and sign-in button sit side by side. --- */
+.brand .kicker{display:block;width:auto;height:auto;background:none;border-radius:0;color:#5f8777;margin-top:2px}
+.top .profile{display:flex;align-items:center;gap:14px}
+.top .profile .text-btn{display:inline-flex;align-items:center;gap:6px}
